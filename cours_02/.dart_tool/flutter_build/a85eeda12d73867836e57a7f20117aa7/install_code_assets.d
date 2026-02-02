@@ -1,0 +1,1 @@
+ C:\\Users\\auror\\develop\\cours_ece_2026\\cours_02\\.dart_tool\\flutter_build\\a85eeda12d73867836e57a7f20117aa7\\native_assets.json: 

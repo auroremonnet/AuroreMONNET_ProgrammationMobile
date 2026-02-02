@@ -1,0 +1,28 @@
+^C:\USERS\AUROR\DEVELOP\COURS_ECE_2026\COURS_02\BUILD\WINDOWS\X64\CMAKEFILES\A243E94DAF1C168FCD8A41ECE4734780\FLUTTER_WINDOWS.DLL.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\Users\auror\develop\flutter_windows_3.38.7-stable\flutter PROJECT_DIR=C:\Users\auror\develop\cours_ece_2026\cours_02 FLUTTER_ROOT=C:\Users\auror\develop\flutter_windows_3.38.7-stable\flutter FLUTTER_EPHEMERAL_DIR=C:\Users\auror\develop\cours_ece_2026\cours_02\windows\flutter\ephemeral PROJECT_DIR=C:\Users\auror\develop\cours_ece_2026\cours_02 FLUTTER_TARGET=C:\Users\auror\develop\cours_ece_2026\cours_02\lib\main.dart DART_DEFINES=RkxVVFRFUl9WRVJTSU9OPTMuMzguNw==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049M2I2MmVmYzJhMw==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049NzhmYzMwMTJlNA==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMC43 DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\auror\develop\cours_ece_2026\cours_02\.dart_tool\package_config.json C:/Users/auror/develop/flutter_windows_3.38.7-stable/flutter/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\AUROR\DEVELOP\COURS_ECE_2026\COURS_02\BUILD\WINDOWS\X64\CMAKEFILES\95D72752063E2A80A4CA478A4F70175B\FLUTTER_ASSEMBLE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\AUROR\DEVELOP\COURS_ECE_2026\COURS_02\WINDOWS\FLUTTER\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/auror/develop/cours_ece_2026/cours_02/windows -BC:/Users/auror/develop/cours_ece_2026/cours_02/build/windows/x64 --check-stamp-file C:/Users/auror/develop/cours_ece_2026/cours_02/build/windows/x64/flutter/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

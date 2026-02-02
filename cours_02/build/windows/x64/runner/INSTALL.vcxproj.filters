@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\auror\develop\cours_ece_2026\cours_02\build\windows\x64\CMakeFiles\f78fe08caf087e0f7bfae6f91b3ccff2\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{369DA7BD-8057-3959-B2AF-74D17EAE237C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

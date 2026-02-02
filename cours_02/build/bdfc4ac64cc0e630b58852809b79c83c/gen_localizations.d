@@ -1,0 +1,1 @@
+ C:\\Users\\auror\\develop\\cours_ece_2026\\cours_02\\lib\\l10n\\app_localizations_fr.dart C:\\Users\\auror\\develop\\cours_ece_2026\\cours_02\\lib\\l10n\\app_localizations.dart:  C:\\Users\\auror\\develop\\cours_ece_2026\\cours_02\\l10n.yaml C:\\Users\\auror\\develop\\cours_ece_2026\\cours_02\\lib\\l10n\\app_fr.arb
