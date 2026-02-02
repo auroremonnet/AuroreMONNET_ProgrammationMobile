@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:formation_flutter/l10n/app_localizations.dart';
 import 'package:formation_flutter/model/product.dart';
+import 'package:formation_flutter/model/product_notifier.dart';
 import 'package:formation_flutter/res/app_colors.dart';
 import 'package:formation_flutter/res/app_icons.dart';
 import 'package:formation_flutter/res/app_theme_extension.dart';
-import 'package:formation_flutter/widgets/product_inherited.dart';
 
 class ProductPage extends StatelessWidget {
   const ProductPage({super.key});
@@ -13,74 +14,71 @@ class ProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 1. On récupère le produit depuis l'InheritedWidget
-    // On utilise '!' car on l'a injecté dans le main.dart, on est sûrs qu'il est là.
-    final product = ProductInherited.of(context)!.product;
+    return Consumer<ProductNotifier>(
+      builder: (context, notifier, child) {
+        if (notifier.product == null) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
 
-    return Scaffold(
-      body: SizedBox.expand(
-        child: Stack(
-          children: [
-            // --- IMAGE DU PRODUIT ---
-            PositionedDirectional(
-              top: 0.0,
-              start: 0.0,
-              end: 0.0,
-              height: IMAGE_HEIGHT,
-              child: product.picture != null
-                  ? Image.network(
-                      product.picture!,
-                      fit: BoxFit.cover,
-                      cacheHeight: (IMAGE_HEIGHT * MediaQuery.devicePixelRatioOf(context)).toInt(),
-                    )
-                  : Container(
-                      color: AppColors.grey1,
-                      child: const Center(child: Icon(Icons.image_not_supported)),
+        final product = notifier.product!;
+
+        return Scaffold(
+          body: SizedBox.expand(
+            child: Stack(
+              children: [
+                PositionedDirectional(
+                  top: 0.0,
+                  start: 0.0,
+                  end: 0.0,
+                  height: IMAGE_HEIGHT,
+                  child: product.picture != null
+                      ? Image.network(
+                          product.picture!,
+                          fit: BoxFit.cover,
+                          cacheHeight: (IMAGE_HEIGHT * MediaQuery.devicePixelRatioOf(context)).toInt(),
+                        )
+                      : Container(color: Colors.grey[200]),
+                ),
+                PositionedDirectional(
+                  top: IMAGE_HEIGHT - 16.0,
+                  start: 0.0,
+                  end: 0.0,
+                  bottom: 0.0,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
+                      color: Colors.white,
                     ),
-            ),
-            
-            // --- FICHE DÉTAILS ---
-            PositionedDirectional(
-              top: IMAGE_HEIGHT - 16.0,
-              start: 0.0,
-              end: 0.0,
-              bottom: 0.0,
-              child: Container(
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(16.0),
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 20.0,
+                      vertical: 30.0,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          product.name ?? 'Nom inconnu',
+                          style: context.theme.title1,
+                        ),
+                        Text(
+                          product.brands?.join(", ") ?? 'Marque inconnue',
+                          style: context.theme.title2,
+                        ),
+                        const SizedBox(height: 10),
+                        Scores(product: product),
+                      ],
+                    ),
                   ),
-                  color: Colors.white,
                 ),
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: 20.0,
-                  vertical: 30.0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Titre dynamique
-                    Text(
-                      product.name ?? 'Nom inconnu',
-                      style: context.theme.title1,
-                    ),
-                    // Marque dynamique (on joint la liste s'il y en a plusieurs)
-                    Text(
-                      product.brands?.join(", ") ?? 'Marque inconnue',
-                      style: context.theme.title2,
-                    ),
-                    
-                    const SizedBox(height: 10),
-                    
-                    // Scores dynamiques
-                    Scores(product: product),
-                  ],
-                ),
-              ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -88,7 +86,6 @@ class ProductPage extends StatelessWidget {
 class Scores extends StatelessWidget {
   final Product product;
 
-  // On oblige à passer le produit ici
   const Scores({super.key, required this.product});
 
   @override
@@ -101,7 +98,6 @@ class Scores extends StatelessWidget {
             children: [
               Expanded(
                 flex: 44,
-                // NutriScore dynamique
                 child: _Nutriscore(
                   nutriscore: product.nutriScore ?? ProductNutriScore.unknown
                 ),
@@ -109,7 +105,6 @@ class Scores extends StatelessWidget {
               const VerticalDivider(),
               Expanded(
                 flex: 56,
-                // Nova dynamique
                 child: _NovaGroup(
                   novaScore: product.novaScore ?? ProductNovaScore.unknown
                 ),
@@ -118,7 +113,6 @@ class Scores extends StatelessWidget {
           ),
         ),
         const Divider(),
-        // EcoScore dynamique
         _GreenScore(
           greenScore: product.greenScore ?? ProductGreenScore.unknown
         ),
@@ -143,11 +137,10 @@ class _Nutriscore extends StatelessWidget {
           style: context.theme.title3,
         ),
         const SizedBox(height: 5.0),
-        // Si c'est "unknown", on affiche rien ou un placeholder, ici j'ai laissé ton switch
         if (nutriscore != ProductNutriScore.unknown)
           Image.asset(_findAssetName(), height: 42.0)
         else
-          const Text("Non calculé", style: TextStyle(color: AppColors.grey2))
+          const Text("-"),
       ],
     );
   }
@@ -237,7 +230,7 @@ class _GreenScore extends StatelessWidget {
       ProductGreenScore.D => AppIcons.ecoscore_d,
       ProductGreenScore.E => AppIcons.ecoscore_e,
       ProductGreenScore.F => AppIcons.ecoscore_f,
-      ProductGreenScore.unknown => AppIcons.ecoscore_e, // ou une icone "inconnu"
+      ProductGreenScore.unknown => AppIcons.ecoscore_e,
     };
   }
 
